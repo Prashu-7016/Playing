@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Journey - The Upgraded Surprise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght=700&family=Quicksand:wght=400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Fail-safes: Always hide hidden elements immediately, even if Tailwind loads slowly */
+        .hidden {
+            display: none !important;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            transition: background 0.5s ease, color 0.3s ease;
+        }
+        .theme-light {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            color: #1f2937;
+        }
+        .theme-dark {
+            background: linear-gradient(135deg, #180a10 0%, #30101b 100%);
+            color: #f3f4f6;
+        }
+        .romantic-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Custom floating hearts */
+        .heart {
+            position: absolute;
+            animation: floatUp 7s infinite linear;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.4);
+                opacity: 0;
+            }
+        }
+        /* Card slide animations */
+        .slide-in {
+            animation: slideIn 0.5s forwards ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        /* Glow effects */
+        .neon-glow-light {
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2);
+        }
+        .neon-glow-dark {
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.4);
+        }
+        /* Polaroid hover */
+        .polaroid {
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.03) rotate(-1deg);
+        }
+        /* Soundwaves */
+        .bar {
+            width: 3px;
+            height: 5px;
+            background-color: #ec4899;
+            display: inline-block;
+            animation: bounceWave 1s ease-in-out infinite alternate;
+        }
+        .bar:nth-child(2) { animation-delay: 0.2s; }
+        .bar:nth-child(3) { animation-delay: 0.4s; }
+        .bar:nth-child(4) { animation-delay: 0.1s; }
+        @keyframes bounceWave {
+            from { height: 5px; }
+            to { height: 20px; }
+        }
+        /* Wax Seal Break Animation */
+        .wax-seal {
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .wax-seal.broken {
+            transform: scale(0) rotate(180deg);
+            opacity: 0;
+        }
+        /* Custom Fade In */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="theme-light relative flex flex-col justify-between items-center p-4 min-h-screen selection:bg-pink-300">
+
+    <div id="hearts-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <header class="w-full max-w-md flex justify-between items-center mb-4 z-10">
+        <div class="flex items-center space-x-2 bg-white/80 dark:bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-full border border-pink-100/30">
+            <span class="text-pink-500 font-bold"><i class="fa-solid fa-heart-pulse animate-pulse"></i> Our Story</span>
+        </div>
+        
+        <div class="flex items-center space-x-2">
+            <button id="theme-toggle" onclick="toggleTheme()" class="bg-white/80 dark:bg-white/10 dark:text-white text-gray-700 hover:bg-pink-100 dark:hover:bg-pink-950 p-2.5 rounded-full transition-all">
+                <i id="theme-icon" class="fa-solid fa-moon"></i>
+            </button>
+            <button id="music-toggle" class="bg-white/80 dark:bg-white/10 dark:text-white text-gray-700 hover:bg-pink-100 dark:hover:bg-pink-950 p-2.5 rounded-full transition-all flex items-center space-x-1">
+                <div id="audio-wave" class="hidden mr-1 items-center space-x-0.5">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <i id="music-icon" class="fa-solid fa-volume-xmark text-pink-600"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="w-full max-w-md bg-white/95 dark:bg-gray-900/90 dark:border-pink-900/40 backdrop-blur-md rounded-3xl p-6 shadow-2xl z-10 my-auto border border-pink-100 neon-glow-light slide-in relative overflow-hidden transition-all duration-300">
+        
+        <div id="stage-welcome" class="text-center space-y-6 py-4">
+            <div class="relative w-32 h-32 mx-auto">
+                <div class="absolute inset-0 bg-pink-400 dark:bg-pink-500 rounded-full animate-ping opacity-25"></div>
+                <div class="relative bg-gradient-to-tr from-pink-400 to-rose-500 text-white rounded-full w-32 h-32 flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-envelope-open-text text-5xl animate-bounce"></i>
+                </div>
+            </div>
+            
+            <h1 class="text-3xl font-extrabold text-gray-800 dark:text-pink-100">Our Love Journey</h1>
+            
+            <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">
+                Welcome sweetheart! I’ve created this tiny digital universe just for us. Answer our sweet memory questions, play a fun game, unlock hidden letters, and find a special surprise waiting at the finish line!
+            </p>
+
+            <button onclick="startJourney()" class="w-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg hover:shadow-pink-300/50 dark:hover:shadow-rose-950/50 transition-all transform active:scale-95 text-md">
+                Start Our Journey <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+
+        <div id="stage-trivia" class="hidden space-y-6">
+            <div class="w-full bg-gray-200 dark:bg-gray-800 h-2.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-pink-500 h-full transition-all duration-300" style="width: 25%"></div>
+            </div>
+            
+            <div class="text-center">
+                <span id="question-number" class="text-xs font-bold text-pink-500 dark:text-pink-400 uppercase tracking-wider bg-pink-50 dark:bg-pink-950/60 px-3 py-1 rounded-full">Question 1 of 3</span>
+                <h2 id="question-text" class="text-xl font-bold text-gray-800 dark:text-gray-100 mt-3 min-h-[50px]">Which is my absolute favorite thing to do with you?</h2>
+            </div>
+
+            <div id="options-container" class="space-y-3">
+                </div>
+
+            <div id="custom-input-container" class="hidden space-y-3">
+                <p class="text-xs text-rose-500 dark:text-rose-400 italic font-semibold text-center">Type your thoughts in the box below ✍️</p>
+                <textarea id="text-answer" rows="3" class="w-full border-2 border-pink-200 dark:border-pink-900/50 dark:bg-gray-800 dark:text-white rounded-2xl p-4 focus:outline-none focus:border-pink-500 text-center text-md" placeholder="Write anything from your heart..."></textarea>
+                <button onclick="checkTextAnswer()" class="w-full bg-pink-500 dark:bg-pink-600 text-white py-3 rounded-2xl font-bold shadow-lg shadow-pink-500/20">Submit My Answer</button>
+            </div>
+
+            <div id="feedback" class="hidden text-center p-3 rounded-xl font-semibold"></div>
+        </div>
+
+        <div id="stage-letter" class="hidden text-center space-y-6">
+            <div class="text-pink-500 text-6xl">
+                <i class="fa-solid fa-envelope-open-text animate-bounce"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-pink-200">You Unlocked a Memory!</h2>
+            <p class="text-gray-500 dark:text-gray-400 italic">"Remembering the beautiful moments that brought us here..."</p>
+            
+            <div class="bg-pink-50/80 dark:bg-pink-950/20 p-5 rounded-2xl border border-pink-100/50 dark:border-pink-900/30 max-h-60 overflow-y-auto text-left relative">
+                <p id="letter-content" class="romantic-font text-2xl text-rose-800 dark:text-rose-200 leading-relaxed whitespace-pre-line">
+                    My sweet girl, from the moment I first saw you, I knew you were different...
+                </p>
+            </div>
+
+            <button onclick="nextTrivia()" class="w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold py-4 px-6 rounded-2xl shadow-md">
+                Continue the Journey <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+
+        <div id="stage-gallery" class="hidden space-y-6">
+            <div class="text-center">
+                <span class="text-xs font-bold text-pink-500 dark:text-pink-400 uppercase tracking-wider bg-pink-50 dark:bg-pink-950/60 px-3 py-1 rounded-full">Our Photo Albums</span>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mt-2">Memory Lane 📸</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Tap on each frame to flip and read our secret moments!</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="polaroid bg-white dark:bg-gray-800 p-2.5 pb-5 rounded shadow-lg border border-gray-100 dark:border-gray-700/50 cursor-pointer" onclick="flipPolaroid(1)">
+                    <div id="photo-1" class="w-full h-28 bg-pink-100 dark:bg-pink-900/30 rounded flex items-center justify-center text-pink-500 overflow-hidden relative">
+                        <i class="fa-solid fa-cloud-sun text-2xl"></i>
+                        <span id="photo-text-1" class="absolute inset-0 bg-white/95 dark:bg-gray-800 text-xs flex items-center justify-center text-center p-2 text-rose-700 dark:text-rose-300 font-bold opacity-0 transition-opacity duration-300">Feeling the warm ocean breeze and watching the waves crash in Mangalore with you.</span>
+                    </div>
+                    <p class="text-center text-xs mt-3 font-semibold text-gray-700 dark:text-gray-300 romantic-font text-base">Tannirbhavi Beach 🌊</p>
+                </div>
+
+                <div class="polaroid bg-white dark:bg-gray-800 p-2.5 pb-5 rounded shadow-lg border border-gray-100 dark:border-gray-700/50 cursor-pointer" onclick="flipPolaroid(2)">
+                    <div id="photo-2" class="w-full h-28 bg-pink-100 dark:bg-pink-900/30 rounded flex items-center justify-center text-pink-500 overflow-hidden relative">
+                        <i class="fa-solid fa-couch text-2xl"></i>
+                        <span id="photo-text-2" class="absolute inset-0 bg-white/95 dark:bg-gray-800 text-xs flex items-center justify-center text-center p-2 text-rose-700 dark:text-rose-300 font-bold opacity-0 transition-opacity duration-300">Nothing makes me happier than holding you close and listening to your heartbeat.</span>
+                    </div>
+                    <p class="text-center text-xs mt-3 font-semibold text-gray-700 dark:text-gray-300 romantic-font text-base">Cuddle Times 🤗</p>
+                </div>
+            </div>
+
+            <button onclick="showStage('stage-puzzle')" class="w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold py-3 px-6 rounded-2xl shadow-lg">
+                Play the Game <i class="fa-solid fa-gamepad ml-2"></i>
+            </button>
+        </div>
+
+        <div id="stage-puzzle" class="hidden text-center space-y-6">
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Catch My Hearts! 💖</h2>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">Tap on the floating pink hearts as fast as you can to fill up the Love-o-Meter!</p>
+            
+            <div class="relative w-full h-56 bg-gradient-to-b from-rose-50 to-pink-50 dark:from-pink-950/20 dark:to-rose-950/20 rounded-2xl border-2 border-dashed border-pink-200 dark:border-pink-900/40 overflow-hidden" id="puzzle-box">
+                <div id="love-meter-container" class="absolute left-4 top-4 bottom-4 w-4 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden flex flex-col justify-end">
+                    <div id="love-meter" class="bg-gradient-to-t from-pink-500 to-rose-500 w-full transition-all duration-300" style="height: 0%"></div>
+                </div>
+                <div class="absolute right-4 top-4 font-bold text-pink-600 dark:text-pink-400 text-sm">
+                    Score: <span id="puzzle-score">0</span> / 100
+                </div>
+                
+                <span id="game-placeholder" class="absolute inset-0 flex items-center justify-center text-pink-300 dark:text-pink-800 pointer-events-none text-xs px-12 text-center">Tap 'Start' then pop hearts inside this box!</span>
+            </div>
+
+            <button id="start-game-btn" onclick="startMiniGame()" class="w-full bg-pink-500 dark:bg-pink-600 text-white font-bold py-3 px-6 rounded-2xl shadow-md hover:bg-pink-600">
+                Start Game
+            </button>
+        </div>
+
+        <div id="stage-reveal" class="hidden text-center space-y-6 py-2">
+            
+            <div class="relative w-20 h-20 mx-auto">
+                <div class="absolute inset-0 bg-rose-400 dark:bg-rose-950 rounded-full animate-ping opacity-25"></div>
+                <div class="relative bg-gradient-to-tr from-pink-500 to-rose-600 text-white rounded-full w-20 h-20 flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-gift text-3xl animate-pulse"></i>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <h2 class="text-3xl font-extrabold text-gray-800 dark:text-pink-100 romantic-font">Surprise..... and I love you! ❤️</h2>
+                <p class="text-gray-500 dark:text-gray-400 text-xs italic">"You are my greatest adventure and my favorite destination."</p>
+            </div>
+
+            <div class="relative bg-gradient-to-tr from-amber-50 to-rose-50 dark:from-pink-950/20 dark:to-gray-900 border border-amber-200 dark:border-pink-950 rounded-3xl p-6 min-h-[180px] flex flex-col justify-center items-center shadow-inner overflow-hidden">
+                
+                <div id="revealed-surprise-box" class="hidden text-center space-y-3 animate-fade-in">
+                    <span class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest bg-amber-100 dark:bg-amber-950/60 px-3 py-1.5 rounded-full">💌 Beachside Romance Voucher</span>
+                    <p id="reveal-prize" class="text-xl font-bold text-rose-800 dark:text-rose-200 romantic-font leading-relaxed max-w-xs mx-auto">
+                        "Redeem for a sunset, candlelight, ocean breeze, stolen glances, and a night filled with nothing but us. 🤍"
+                    </p>
+                    <p class="text-[11px] text-gray-400 dark:text-gray-500">Valid forever. Redeemable at your earliest convenience with infinite hugs.</p>
+                </div>
+
+                <div id="wax-seal-container" class="absolute inset-0 bg-gradient-to-b from-rose-100 to-pink-200 dark:from-pink-950 dark:to-rose-900 flex flex-col items-center justify-center text-center p-4 cursor-pointer" onclick="breakWaxSeal()">
+                    <div id="wax-seal-badge" class="wax-seal w-16 h-16 bg-red-600 border-4 border-amber-300 rounded-full flex items-center justify-center shadow-lg text-white transform hover:scale-110 active:scale-95 transition-all">
+                        <i class="fa-solid fa-heart text-2xl"></i>
+                    </div>
+                    <p class="text-rose-800 dark:text-pink-200 font-bold text-sm mt-3 romantic-font text-lg">Click the Heart to Open Your Surprise letter</p>
+                    <p class="text-[10px] text-rose-600/70 dark:text-pink-300/60 uppercase tracking-widest mt-1">Wax Sealed with Love</p>
+                </div>
+                
+            </div>
+
+            <div class="flex space-x-2 pt-2">
+                <button onclick="resetGame()" class="w-1/2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-bold py-3 px-4 rounded-xl transition-all">
+                    Replay Game
+                </button>
+                <button onclick="openLoveLetterModal()" class="w-1/2 bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all">
+                    Read Full Letter
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="letter-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-900 rounded-3xl w-full max-w-sm p-6 shadow-2xl border border-pink-100 dark:border-pink-900 flex flex-col justify-between max-h-[85vh]">
+            <div class="flex justify-between items-center pb-4 border-b border-pink-50 dark:border-pink-900/50">
+                <span class="romantic-font text-3xl text-pink-600 dark:text-pink-400 font-bold">To My Forever ❤️</span>
+                <button onclick="closeLoveLetterModal(false)" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="overflow-y-auto my-4 pr-1 leading-relaxed text-gray-700 dark:text-gray-300 text-md whitespace-pre-line romantic-font text-2xl text-rose-950 dark:text-rose-100">
+Dear Love,
+
+Every day with you is a gorgeous adventure. This game is just a tiny gesture to put a beautiful smile on your face today. 
+
+I love everything we have shared—from our silly late-night talks to the warm, quiet moments where we don't have to say anything at all. You are my home, my peace, and my greatest dream come true.
+
+I hope you loved this surprise! 
+
+With all my heart and infinite love,
+Your Favorite Person 💖
+            </div>
+            <button onclick="closeLoveLetterModal(true)" class="w-full bg-pink-500 text-white py-3 rounded-xl font-bold shadow-lg shadow-pink-500/20">Close & Unveil Surprise Video 📹</button>
+        </div>
+    </div>
+
+    <div id="video-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="relative bg-gray-900 border-2 border-amber-300/40 rounded-3xl w-full max-w-sm p-5 shadow-[0_0_50px_rgba(244,63,94,0.3)] flex flex-col justify-between max-h-[90vh]">
+            
+            <div class="flex justify-between items-center pb-3 border-b border-gray-800">
+                <span class="romantic-font text-2xl text-pink-400 font-bold flex items-center"><i class="fa-solid fa-eye text-lg mr-2 animate-pulse text-pink-500"></i> Those Beautiful Eyes...</span>
+                <button onclick="closeVideoModal()" class="text-gray-400 hover:text-gray-200"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            
+            <div class="my-4 overflow-hidden rounded-2xl bg-black aspect-[9/16] relative shadow-inner border border-gray-800">
+                <video id="surprise-video" class="w-full h-full object-cover" src="download_20260607_055028_0000.mp4" controls playsinline loop></video>
+            </div>
+            
+            <p class="text-center text-[11px] text-gray-500 italic mt-1">"This eye speaks a million words..." 👁️✨</p>
+            
+            <button onclick="closeVideoModal()" class="w-full mt-4 bg-gradient-to-r from-pink-500 to-rose-600 text-white py-2.5 rounded-xl font-bold text-sm shadow-md">Return to Game</button>
+        </div>
+    </div>
+
+    <footer class="mt-4 text-center text-xs text-rose-700 dark:text-rose-400 font-medium z-10 select-none">
+        Made with <span class="inline-block select-none text-rose-500">💖</span> by your favorite human | 2026
+    </footer>
+
+    <audio id="love-music" loop src="https://assets.mixkit.co/music/preview/mixkit-perfect-beauty-1188.mp3"></audio>
+
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display: none !important; width: 0; height: 0; border: none;"></iframe>
+
+    <script>
+        // --- 🤫 GOOGLE FORM SILENT CAPTURE CONFIGURATION ---
+        const GOOGLE_FORM_ID = '1FAIpQLSc3zYOP_Uf3Rd6eztx_5EwKxpYIFkPEP06C6Om2atswrohy9Q'; 
+        const GOOGLE_ENTRY_ID = 'entry.1742256724'; 
+
+        // Secure LocalStorage Sandbox Helper
+        const safeStorage = {
+            getItem: function(key) {
+                try {
+                    return localStorage.getItem(key);
+                } catch (e) {
+                    return null;
+                }
+            },
+            setItem: function(key, value) {
+                try {
+                    localStorage.setItem(key, value);
+                } catch (e) {}
+            },
+            removeItem: function(key) {
+                try {
+                    localStorage.removeItem(key);
+                } catch (e) {}
+            }
+        };
+
+        // Custom Questions Configuration
+        const quizData = [
+            {
+                question: "Which is my absolute favorite thing to do with you?",
+                options: ["Watching movies on the couch", "Cuddling with you", "Going out for dynamic adventures", "Baking some warm desserts"],
+                correctIndex: 1, 
+                memory: "You unlocked the first memory! 💌\n\n'There is absolutely nowhere else in the world I would rather be than wrapped up in your arms. Cuddling with you makes all my worries disappear in a second. You are my absolute safe haven.'"
+            },
+            {
+                question: "Which is the favorite place we visited last year?",
+                options: ["Tannirbhavi", "A crowded local city mall", "The local high street shops", "That quiet roadside park"],
+                correctIndex: 0, 
+                memory: "Piece 2 unlocked! ✨\n\n'Tannirbhavi beach was so incredibly magical with you. Walking on the soft Mangalore sand, listening to the crashing waves, and watching the sunset with my favorite person... I will cherish that trip forever.'"
+            },
+            {
+                question: "What do you like most about me?",
+                type: "text", 
+                memory: "The final memory door is wide open! 🗺️\n\n'Reading your words makes my heart skip a beat! Every little detail about you—your lovely smile, your heartwarming laugh, and your endless kindness—is exactly what I love most about you. You are truly perfect to me.'"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let isMusicPlaying = false;
+        let isDarkMode = false;
+        const audio = document.getElementById('love-music');
+        const surpriseVideo = document.getElementById('surprise-video');
+
+        window.onload = function() {
+            generateFloatingHearts();
+            checkSavedProgress();
+        };
+
+        function toggleTheme() {
+            const body = document.body;
+            const mainCard = document.querySelector('main');
+            const themeIcon = document.getElementById('theme-icon');
+            
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                body.className = "theme-dark relative flex flex-col justify-between items-center p-4 min-h-screen selection:bg-rose-900";
+                mainCard.classList.remove('neon-glow-light');
+                mainCard.classList.add('neon-glow-dark');
+                themeIcon.className = "fa-solid fa-sun text-yellow-400";
+            } else {
+                body.className = "theme-light relative flex flex-col justify-between items-center p-4 min-h-screen selection:bg-pink-300";
+                mainCard.classList.remove('neon-glow-dark');
+                mainCard.classList.add('neon-glow-light');
+                themeIcon.className = "fa-solid fa-moon text-gray-700";
+            }
+        }
+
+        function generateFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const icons = ['fa-heart', 'fa-heart-pulse', 'fa-star'];
+            for(let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('i');
+                    const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                    heart.className = `fa-solid ${randomIcon} heart text-pink-500/30 dark:text-rose-400/20`;
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                    heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                    container.appendChild(heart);
+                    setTimeout(() => { heart.remove(); }, 10000);
+                }, i * 400);
+            }
+            setInterval(() => {
+                const heart = document.createElement('i');
+                const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                heart.className = `fa-solid ${randomIcon} heart text-pink-500/30 dark:text-rose-400/20`;
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 10000);
+            }, 1200);
+        }
+
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        const audioWave = document.getElementById('audio-wave');
+        
+        musicToggle.onclick = function() {
+            if (isMusicPlaying) {
+                audio.pause();
+                musicIcon.className = "fa-solid fa-volume-xmark text-pink-600";
+                audioWave.classList.add('hidden');
+                audioWave.classList.remove('flex');
+                isMusicPlaying = false;
+            } else {
+                audio.play().catch(e => console.log("Interaction required"));
+                musicIcon.className = "fa-solid fa-volume-high text-pink-600 animate-bounce";
+                audioWave.classList.remove('hidden');
+                audioWave.classList.add('flex');
+                isMusicPlaying = true;
+            }
+        };
+
+        function showStage(stageId) {
+            document.getElementById('stage-welcome').classList.add('hidden');
+            document.getElementById('stage-trivia').classList.add('hidden');
+            document.getElementById('stage-letter').classList.add('hidden');
+            document.getElementById('stage-gallery').classList.add('hidden');
+            document.getElementById('stage-puzzle').classList.add('hidden');
+            document.getElementById('stage-reveal').classList.add('hidden');
+            
+            const currentStage = document.getElementById(stageId);
+            currentStage.classList.remove('hidden');
+            currentStage.classList.add('slide-in');
+            safeStorage.setItem('love-journey-stage', stageId);
+        }
+
+        function checkSavedProgress() {
+            const savedStage = safeStorage.getItem('love-journey-stage');
+            if (savedStage && savedStage !== 'stage-welcome') {
+                const resumeNotice = document.createElement('div');
+                resumeNotice.className = "bg-pink-50 dark:bg-pink-950/40 p-3 rounded-2xl border border-pink-100 text-center text-xs font-semibold mb-2";
+                resumeNotice.innerHTML = `You have saved progress! <button onclick="showStage('${savedStage}')" class="text-pink-600 font-bold underline ml-1">Resume</button>`;
+                document.getElementById('stage-welcome').prepend(resumeNotice);
+            }
+        }
+
+        function breakWaxSeal() {
+            const sealBadge = document.getElementById('wax-seal-badge');
+            const sealCover = document.getElementById('wax-seal-container');
+            const surpriseBox = document.getElementById('revealed-surprise-box');
+            sealBadge.classList.add('broken');
+            setTimeout(() => {
+                sealCover.classList.add('hidden');
+                surpriseBox.classList.remove('hidden');
+                surpriseBox.classList.add('animate-fade-in');
+            }, 600);
+        }
+
+        function startJourney() {
+            if(!isMusicPlaying) {
+                audio.play().then(() => {
+                    musicIcon.className = "fa-solid fa-volume-high text-pink-600 animate-bounce";
+                    audioWave.classList.remove('hidden');
+                    audioWave.classList.add('flex');
+                    isMusicPlaying = true;
+                }).catch(() => {});
+            }
+            currentQuestionIndex = 0;
+            loadQuestion();
+            showStage('stage-trivia');
+        }
+
+        function loadQuestion() {
+            const feedback = document.getElementById('feedback');
+            feedback.className = "hidden";
+            const totalQuestions = quizData.length;
+            document.getElementById('progress-bar').style.width = ((currentQuestionIndex) / totalQuestions * 100) + "%";
+            document.getElementById('question-number').innerText = `Question ${currentQuestionIndex + 1} of ${totalQuestions}`;
+
+            const q = quizData[currentQuestionIndex];
+            document.getElementById('question-text').innerText = q.question;
+
+            const optionsContainer = document.getElementById('options-container');
+            const customContainer = document.getElementById('custom-input-container');
+            optionsContainer.innerHTML = '';
+            customContainer.classList.add('hidden');
+
+            if (q.type === 'text') {
+                customContainer.classList.remove('hidden');
+                document.getElementById('text-answer').value = '';
+            } else {
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left bg-gray-50/50 hover:bg-pink-50 dark:bg-gray-800 dark:hover:bg-pink-950/20 border border-gray-200/50 dark:border-gray-700 hover:border-pink-300 rounded-2xl p-4 font-semibold text-gray-700 dark:text-gray-200 transition-all active:scale-98 flex items-center justify-between";
+                    btn.innerHTML = `<span>${opt}</span> <i class="fa-solid fa-circle-chevron-right text-gray-300"></i>`;
+                    btn.onclick = () => selectOption(idx);
+                    optionsContainer.appendChild(btn);
+                });
+            }
+        }
+
+        function selectOption(index) {
+            const q = quizData[currentQuestionIndex];
+            if (index === q.correctIndex) {
+                displayCorrect();
+            } else {
+                displayIncorrect();
+            }
+        }
+
+        function checkTextAnswer() {
+            const ans = document.getElementById('text-answer').value.trim();
+            const feedback = document.getElementById('feedback');
+            
+            if (ans.length >= 3) {
+                if (GOOGLE_FORM_ID && GOOGLE_ENTRY_ID) {
+                    const formUrl = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`;
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = formUrl;
+                    form.target = 'hidden_iframe';
+
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = GOOGLE_ENTRY_ID;
+                    input.value = ans;
+
+                    form.appendChild(input);
+                    document.body.appendChild(form);
+                    form.submit();
+                    form.remove();
+                }
+                displayCorrect();
+            } else {
+                feedback.className = "text-center p-3 rounded-xl font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 mt-2 block";
+                feedback.innerHTML = "💝 Please write a little more, I want to read your beautiful thoughts!";
+            }
+        }
+
+        function displayCorrect() {
+            const feedback = document.getElementById('feedback');
+            feedback.className = "text-center p-3 rounded-xl font-semibold bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300 mt-2 block";
+            feedback.innerHTML = "✨ Unlocked! That is so sweet...";
+            setTimeout(() => {
+                document.getElementById('letter-content').innerText = quizData[currentQuestionIndex].memory;
+                showStage('stage-letter');
+            }, 1200);
+        }
+
+        function displayIncorrect() {
+            const feedback = document.getElementById('feedback');
+            feedback.className = "text-center p-3 rounded-xl font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 mt-2 block";
+            feedback.innerHTML = "💔 Close, but try again! Think about us.";
+        }
+
+        function nextTrivia() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+                showStage('stage-trivia');
+            } else {
+                showStage('stage-gallery');
+            }
+        }
+
+        function flipPolaroid(id) {
+            const textOverlay = document.getElementById(`photo-text-${id}`);
+            if (textOverlay.style.opacity === '1') {
+                textOverlay.style.opacity = '0';
+                textOverlay.style.pointerEvents = 'none';
+            } else {
+                textOverlay.style.opacity = '1';
+                textOverlay.style.pointerEvents = 'auto';
+            }
+        }
+
+        let gameActive = false;
+        let loveMeter = 0;
+
+        function startMiniGame() {
+            if(gameActive) return;
+            gameActive = true;
+            loveMeter = 0;
+            document.getElementById('love-meter').style.height = '0%';
+            document.getElementById('puzzle-score').innerText = '0';
+            document.getElementById('start-game-btn').classList.add('hidden');
+            document.getElementById('game-placeholder').classList.add('hidden');
+            spawnGameHeart();
+        }
+
+        function spawnGameHeart() {
+            if (!gameActive) return;
+            const box = document.getElementById('puzzle-box');
+            const heart = document.createElement('button');
+            const colors = ['text-pink-500', 'text-rose-500', 'text-red-400'];
+            heart.className = `absolute ${colors[Math.floor(Math.random()*colors.length)]} text-3xl focus:outline-none cursor-pointer transform active:scale-75 transition-transform`;
+            heart.innerHTML = "<i class='fa-solid fa-heart animate-bounce'></i>";
+            
+            const maxW = box.clientWidth - 45;
+            const maxH = box.clientHeight - 45;
+            heart.style.left = (Math.random() * (maxW - 50) + 40) + 'px';
+            heart.style.top = Math.random() * maxH + 'px';
+            
+            heart.onclick = function() {
+                loveMeter += 20;
+                if (loveMeter > 100) loveMeter = 100;
+                document.getElementById('love-meter').style.height = loveMeter + '%';
+                document.getElementById('puzzle-score').innerText = loveMeter;
+                heart.remove();
+                if (loveMeter >= 100) {
+                    endMiniGame(true);
+                } else {
+                    spawnGameHeart();
+                }
+            };
+            box.appendChild(heart);
+            setTimeout(() => {
+                if (heart.parentElement) {
+                    heart.remove();
+                    spawnGameHeart();
+                }
+            }, 1000);
+        }
+
+        function endMiniGame(success) {
+            gameActive = false;
+            if (success) {
+                setTimeout(() => {
+                    document.getElementById('wax-seal-badge').classList.remove('broken');
+                    document.getElementById('wax-seal-container').classList.remove('hidden');
+                    document.getElementById('revealed-surprise-box').classList.add('hidden');
+                    showStage('stage-reveal');
+                }, 800);
+            }
+        }
+
+        function resetGame() {
+            safeStorage.removeItem('love-journey-stage');
+            currentQuestionIndex = 0;
+            loveMeter = 0;
+            document.getElementById('start-game-btn').classList.remove('hidden');
+            document.getElementById('game-placeholder').classList.remove('hidden');
+            showStage('stage-welcome');
+        }
+
+        function openLoveLetterModal() {
+            document.getElementById('letter-modal').classList.remove('hidden');
+        }
+
+        function closeLoveLetterModal(triggerVideo = false) {
+            document.getElementById('letter-modal').classList.add('hidden');
+            if (triggerVideo) {
+                openVideoModal();
+            }
+        }
+
+        function openVideoModal() {
+            if (isMusicPlaying) {
+                audio.pause();
+                document.getElementById('audio-wave').classList.add('hidden');
+            }
+            document.getElementById('video-modal').classList.remove('hidden');
+            surpriseVideo.play().catch(e => {});
+        }
+
+        function closeVideoModal() {
+            document.getElementById('video-modal').classList.add('hidden');
+            surpriseVideo.pause();
+            if (isMusicPlaying) {
+                audio.play().catch(e => {});
+                document.getElementById('audio-wave').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
+
